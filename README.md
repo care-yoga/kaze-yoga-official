@@ -21,7 +21,7 @@
 
 ## 3か月ごとの予約フォームURL更新方法
 
-`public/script.js` 先頭の `SITE_CONFIG.googleFormUrl`（および `public/index.html` 内のフォールバックリンク）を更新して `main` ブランチへ反映すると、Cloudflare Workers に自動で最新化されます。  
+`public/script.js` 先頭の `SITE_CONFIG.googleFormUrl`（および `public/index.html` 内のフォールバックリンク）を更新して `production` ブランチへ反映すると、Cloudflare Workers に自動で最新化されます。  
 Antigravity のチャット上で「予約フォームのURLを `https://forms.gle/...` に変更して更新して」と伝えるだけで更新可能です。
 
 ## Cloudflare Workers（無料プラン）への初回公開手順
@@ -32,4 +32,4 @@ Antigravity のチャット上で「予約フォームのURLを `https://forms.g
 4. 設定画面はそのままで問題ありません（`wrangler.jsonc` を自動認識し、ビルドコマンドは空、デプロイコマンドは `npx wrangler deploy` が自動設定されます）。
 5. **「Deploy」** をクリックすると、数十秒で無料の HTTPS URL（`https://kaze-yoga-official.〇〇.workers.dev`）で公開されます。
 
-以降は `main` ブランチへプッシュするたびに自動で再デプロイされます。
+以降は `production` ブランチへプッシュするたびに自動で再デプロイされます。
