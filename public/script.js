@@ -4,7 +4,7 @@
    ========================================================================== */
 
 const SITE_CONFIG = {
-  googleFormUrl: "https://forms.gle/5nahGpSG83gKjDFB6",
+  googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScMIp1x5kDkqWTpMVJ7sx6IG5DS_doermaF00aTzo5A-Cj87g/viewform?usp=header",
   instagramUrl: "https://www.instagram.com/kaze_yoga_kokokara_care/",
   scheduleSummary: "毎月 第1・第3金曜日（月1〜2回） 19:00〜20:00",
   feeText: "1回 300円（都度払い・当日現金）",
