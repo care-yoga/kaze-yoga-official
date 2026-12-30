@@ -6,6 +6,10 @@
 const SITE_CONFIG = {
   googleFormUrl: "https://docs.google.com/forms/d/e/1FAIpQLScMIp1x5kDkqWTpMVJ7sx6IG5DS_doermaF00aTzo5A-Cj87g/viewform?usp=header",
   instagramUrl: "https://www.instagram.com/kaze_yoga_kokokara_care/",
+  lineUrl: "https://lin.ee/V7MaR1PV",
+  lineId: "@093euttd",
+  googleMeetIosUrl: "https://apps.apple.com/jp/app/google-meet/id1096918571",
+  googleMeetAndroidUrl: "https://play.google.com/store/apps/details?id=com.google.android.apps.tachyon&hl=ja",
   scheduleSummary: "毎月 第1・第3金曜日（月1〜2回） 19:00〜20:00",
   feeText: "1回 300円（都度払い・当日現金）",
   venueName: "東神楽町ふれあい交流館",
@@ -124,7 +128,10 @@ const LEGAL_CONTENT = {
     html: `
       <p>皆様が心地よくサークルに参加いただくためのルールです。ご予約前にご確認ください。</p>
       <h4>予約と参加費のお支払い</h4>
-      <p>当サークルは事前予約制です。Googleフォームよりお申し込みください。参加費（300円）は、<strong>当日現地にて現金でお支払い</strong>いただきます。お釣りのないようご用意いただけると助かります。</p>
+      <p>対面レッスンは事前予約制です。Googleフォームよりお申し込みください。参加費（300円）は、<strong>当日現地にて現金でお支払い</strong>いただきます。お釣りのないようご用意いただけると助かります。</p>
+      <p>公式LINE登録者限定のオンラインレッスン（Google Meet・不定期開催）は、事前申込不要・現在は無料で実施しています。開催日程や参加URLは公式LINEにてご案内します。なお、<strong>オンラインレッスンへのご参加（入室）をもって、本利用規約および免責事項に同意されたものとみなします。</strong></p>
+      <h4>オンラインレッスンの通信料・環境について</h4>
+      <p>Google Meetアプリは無料でご利用いただけますが、アプリのダウンロードおよびレッスン受講時に発生するデータ通信料は参加者様のご負担となります。Wi-Fi環境でのご参加をおすすめします。</p>
       <h4>キャンセルについて</h4>
       <p>キャンセル料は発生しませんが、準備の都合上、欠席が判明した時点で速やかにご連絡をお願いいたします。</p>
       <h4>禁止事項</h4>
@@ -144,6 +151,9 @@ const LEGAL_CONTENT = {
       <p>当サークルで行うヨガは、医療行為・治療・診断を目的としたものではありません。持病をお持ちの方、妊娠中の方、体調に不安のある方は、事前に医師へご相談のうえ、ご自身の判断でご参加ください。</p>
       <h4>安全・免責について</h4>
       <p>レッスン中およびレッスン前後に生じたケガ・体調不良・事故等については、当サークルでは一切の責任を負いかねます。無理のない範囲で、ご自身の体調と相談しながらご参加ください。</p>
+      <h4>オンラインレッスン固有のご注意と免責</h4>
+      <p>公式LINE限定のオンラインレッスンは事前のお申し込みを設けておらず、カメラオフでのご参加も可能なため、講師側で事前の持病・身体的リスクの確認や、画面越しでの姿勢確認・個別対応を行うことができません。</p>
+      <p>そのため、周囲の安全確保（家具への接触や転倒の防止等）および体調管理はすべて<strong>参加者ご自身の責任</strong>にて行っていただき、少しでも痛みや違和感がある場合は直ちに中止・休憩してください。オンラインレッスン中・前後に生じたケガ・体調不良・器物破損・通信トラブル等について当サークルは責任を負いかねます。オンラインレッスンへのご参加（入室）をもって、上記の内容に同意いただいたものとみなします。</p>
     `
   },
   law: {
@@ -154,8 +164,8 @@ const LEGAL_CONTENT = {
         <tbody>
           <tr><th>運営団体名</th><td>風ヨガサークル</td></tr>
           <tr><th>代表者</th><td>KAZUKI</td></tr>
-          <tr><th>活動場所</th><td>北海道上川郡東神楽町（東神楽町ふれあい交流館内）</td></tr>
-          <tr><th>参加費</th><td>1回 300円（当日、現地にて現金払い）</td></tr>
+          <tr><th>活動場所</th><td>北海道上川郡東神楽町（東神楽町ふれあい交流館内）／オンライン（Google Meet・不定期）</td></tr>
+          <tr><th>参加費</th><td>対面：1回 300円（当日、現地にて現金払い）／公式LINE限定オンライン：現在無料</td></tr>
           <tr><th>キャンセル料</th><td>無料（欠席の際は事前にご連絡ください）</td></tr>
         </tbody>
       </table>
@@ -170,6 +180,15 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   document.querySelectorAll("[data-instagram-link]").forEach((el) => {
     el.setAttribute("href", SITE_CONFIG.instagramUrl);
+  });
+  document.querySelectorAll("[data-line-link]").forEach((el) => {
+    el.setAttribute("href", SITE_CONFIG.lineUrl);
+  });
+  document.querySelectorAll("[data-meet-ios-link]").forEach((el) => {
+    el.setAttribute("href", SITE_CONFIG.googleMeetIosUrl);
+  });
+  document.querySelectorAll("[data-meet-android-link]").forEach((el) => {
+    el.setAttribute("href", SITE_CONFIG.googleMeetAndroidUrl);
   });
   const yearEl = document.getElementById("copyright-year");
   if (yearEl) {
